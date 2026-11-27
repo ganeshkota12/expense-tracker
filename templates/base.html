@@ -21,7 +21,7 @@
     ></script>
 
     <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/\1.14.3/umd/popper.min.js"
+      src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"
       crossorigin="anonymous"
     ></script>
 
@@ -35,6 +35,17 @@
       href="{% static 'expenses/style.css' %}"
     />
     <script type="text/javascript" src="{% static 'js/app.js' %}"></script>
+
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#2e7d32" />
+    <link rel="apple-touch-icon" href="{% static 'pwa/icon-192.png' %}" />
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("/sw.js");
+        });
+      }
+    </script>
 
     <title>{% block title %}Expense Tracker{% endblock title %}</title>
   </head>
