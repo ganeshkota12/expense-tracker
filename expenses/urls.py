@@ -1,6 +1,6 @@
 from django.urls import path
 
-from expenses import views
+from expenses import api_views, views
 
 app_name = "expenses"
 
@@ -38,4 +38,5 @@ urlpatterns = [
     path(
         "delete-testuser-data/", views.delete_testuser_data, name="delete_testuser_data"
     ),
+    path("api/transactions/", api_views.add_transaction, name="api_add_transaction"),
 ]
