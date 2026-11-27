@@ -19,12 +19,21 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # See https://docs.djangoproject.com/en/3.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "^xz#4uh%+(etb!bp+i&ag38i597sith8@67t08o5)+xry*6tx!"
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 
 DEBUG = os.environ.get("DJANGO_DEBUG", "True") == "True"
-
+# Secret key: env var in production, throwaway value only for local DEBUG
+if not SECRET_KEY:
+    if DEBUG:
+        SECRET_KEY = "django-insecure-local-dev-only"
+    else:
+        raise RuntimeError("Set the DJANGO_SECRET_KEY environment variable")
+# Transaction API key: required in production, dev fallback only when DEBUG=True
+EXPENSE_API_KEY = os.environ.get("EXPENSE_API_KEY", "")
+if not EXPENSE_API_KEY and DEBUG:
+    EXPENSE_API_KEY = "dev-key-123"
 
 ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
 

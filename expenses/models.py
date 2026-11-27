@@ -262,6 +262,9 @@ class Expense(models.Model):
         ("Electronics", "Electronics"),
         ("Groceries", "Groceries"),
         ("Taxi fare", "Taxi fare"),
+        ("Healthcare", "Healthcare"),
+        ("Transportation", "Transportation"),
+        ("Food & Dining", "Food & Dining"),
         ("Miscellaneous", "Miscellaneous"),
     )
     category = models.CharField(max_length=20, choices=CATEGORY_CHOICES, null=True)
@@ -293,3 +296,18 @@ class Budget(models.Model):
 
     def __str__(self):
         return str(self.amount)
+
+
+class MerchantRule(models.Model):
+    """Remembers the category a user chose for a merchant."""
+
+    owner = models.ForeignKey(User, on_delete=models.CASCADE, related_name="merchant_rules")
+    merchant = models.CharField(max_length=100)
+    category = models.CharField(max_length=20, choices=Expense.CATEGORY_CHOICES)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        unique_together = ("owner", "merchant")
+
+    def __str__(self):
+        return f"{self.owner} | {self.merchant} -> {self.category}"
